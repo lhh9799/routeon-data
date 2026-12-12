@@ -1,8 +1,9 @@
-"""시·도별 오프라인 지도 DB를 만든다.
+"""시·도별 오프라인 지도 팩과 타일 목록을 만든다.
 
 OpenFreeMap이 매주 올리는 전 세계 PMTiles(약 90GB)에서 시·도 경계 다각형이 덮는 확대 0~14 타일만 범위 요청으로 받아,
-MapLibre Native 오프라인 DB(스키마 버전 6) 형식으로 시·도마다 파일 하나에 담는다. 워치는 이 파일을
-OfflineManager.mergeOfflineRegions로 합친다. 타일 주소는 RouteOn 워치가 쓰는 고정 주소(TILE_URL)에 맞춘다.
+시·도마다 타일 팩(KR-xx.map.pack)과 타일 목록(KR-xx.map.idx)으로 쓴다([write_pack]). 워치는 목록을 받아 기기의 MapLibre
+DB에 든 타일과 해시를 비교하고, 없거나 바뀐 타일만 팩에서 범위 요청으로 받아 MapLibre 오프라인 DB를 만들어 합친다.
+타일 주소는 RouteOn 워치가 쓰는 고정 주소(TILE_URL)에 맞춘다.
 
 사용: python3 scripts/tiles.py --regions regions.geojson --out out [--planet URL] [--only KR-50,KR-11]
 """
@@ -15,7 +16,6 @@ import json
 import math
 import os
 import re
-import sqlite3
 import struct
 import sys
 import time
@@ -32,59 +32,6 @@ USER_AGENT = "pmtiles-extract/1.0"
 PARALLEL = 4
 GAP = 64 * 1024  # 이보다 가까운 타일끼리는 한 번의 범위 요청으로 받는다.
 MAX_RANGE = 16 * 1024 * 1024
-
-# MapLibre Native platform/default/include/mbgl/storage/offline_schema.sql(android-v11.13.5)과 같다.
-SCHEMA = """
-CREATE TABLE resources (
-  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-  url TEXT NOT NULL,
-  kind INTEGER NOT NULL,
-  expires INTEGER,
-  modified INTEGER,
-  etag TEXT,
-  data BLOB,
-  compressed INTEGER NOT NULL DEFAULT 0,
-  accessed INTEGER NOT NULL,
-  must_revalidate INTEGER NOT NULL DEFAULT 0,
-  UNIQUE (url)
-);
-CREATE TABLE tiles (
-  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-  url_template TEXT NOT NULL,
-  pixel_ratio INTEGER NOT NULL,
-  z INTEGER NOT NULL,
-  x INTEGER NOT NULL,
-  y INTEGER NOT NULL,
-  expires INTEGER,
-  modified INTEGER,
-  etag TEXT,
-  data BLOB,
-  compressed INTEGER NOT NULL DEFAULT 0,
-  accessed INTEGER NOT NULL,
-  must_revalidate INTEGER NOT NULL DEFAULT 0,
-  UNIQUE (url_template, pixel_ratio, z, x, y)
-);
-CREATE TABLE regions (
-  id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-  definition TEXT NOT NULL,
-  description BLOB
-);
-CREATE TABLE region_resources (
-  region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
-  resource_id INTEGER NOT NULL REFERENCES resources(id),
-  UNIQUE (region_id, resource_id)
-);
-CREATE TABLE region_tiles (
-  region_id INTEGER NOT NULL REFERENCES regions(id) ON DELETE CASCADE,
-  tile_id INTEGER NOT NULL REFERENCES tiles(id),
-  UNIQUE (region_id, tile_id)
-);
-CREATE INDEX resources_accessed ON resources (accessed);
-CREATE INDEX tiles_accessed ON tiles (accessed);
-CREATE INDEX region_resources_resource_id ON region_resources (resource_id);
-CREATE INDEX region_tiles_tile_id ON region_tiles (tile_id);
-PRAGMA user_version = 6;
-"""
 
 
 def log(*args):
@@ -298,39 +245,38 @@ def definition(geometry):
     }, separators=(",", ":"))
 
 
-def write_db(path, region_id, geometry, tiles, found, data, stamp):
-    tmp = path + ".part"
-    if os.path.exists(tmp):
-        os.remove(tmp)
-    con = sqlite3.connect(tmp)
-    con.execute("PRAGMA journal_mode=OFF")
-    con.execute("PRAGMA synchronous=OFF")
-    con.executescript(SCHEMA)
-    rows = []
-    for z, x, y in sorted(tiles):
-        hit = found[(z, x, y)]
-        # PMTiles의 gzip 타일을 그대로 넣고 compressed=1로 둔다. MapLibre는 gzip·zlib을 알아서 푼다(CompressionFormat::DETECT).
-        # 원본에 없는 타일은 data를 비워(NULL) 내용 없음으로 둔다. 그래야 워치가 그 타일을 서버에서 받으려 하지 않는다.
-        blob = data[hit[0]] if hit else None
-        rows.append((TILE_URL, z, x, y, stamp, blob, 1 if blob else 0, stamp))
-    con.executemany(
-        "INSERT INTO tiles (url_template, pixel_ratio, z, x, y, expires, modified, etag, data, compressed, accessed, must_revalidate) "
-        "VALUES (?, 1, ?, ?, ?, NULL, ?, NULL, ?, ?, ?, 0)", rows)
-    con.execute("INSERT INTO regions (id, definition, description) VALUES (1, ?, ?)",
-                (definition(geometry), f"area:{region_id}".encode()))
-    con.execute("INSERT INTO region_tiles (region_id, tile_id) SELECT 1, id FROM tiles")
-    con.commit()
-    con.close()
-    os.replace(tmp, path)
-    return len(rows)
+def write_pack(out, region_id, geometry, tiles, found, data, stamp):
+    """시·도 하나의 타일 팩과 타일 목록을 쓴다. 반환: (타일 수, 팩에 넣은 서로 다른 타일 수).
 
-
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    KR-xx.map.pack: PMTiles의 gzip 벡터 타일을 그대로, 타일 번호(힐베르트 곡선) 순으로 이어 붙인 것. 같은 타일(바다 등)은
+      한 번만 넣는다. 가까운 타일이 붙어 있어 워치가 바뀐 타일을 적은 범위 요청으로 받는다.
+    KR-xx.map.idx: 첫 줄은 머리(JSON). modified는 타일 기준 시각(OpenFreeMap 판, 초), url은 타일 주소,
+      description·definition은 MapLibre 오프라인 영역의 이름표와 정의다. 그 뒤로 타일 번호 순으로 한 줄에 하나씩
+      "z x y 위치 길이 해시"(위치·길이는 팩 안, 해시는 gzip 타일 SHA-256의 앞 8바이트 16진수)를 쓴다.
+      원본에 없는 타일은 "z x y"만 쓴다. 워치는 이 타일을 내용 없음으로 넣어, 서버에서 받으려 하지 않게 한다.
+    """
+    header = {"modified": stamp, "url": TILE_URL, "description": f"area:{region_id}", "definition": definition(geometry)}
+    lines = [json.dumps(header, ensure_ascii=False, separators=(",", ":"))]
+    where = {}
+    size = 0
+    pack_path = os.path.join(out, f"{region_id}.map.pack")
+    with open(pack_path + ".part", "wb") as pack:
+        for z, x, y in sorted(tiles, key=lambda t: tile_id(*t)):
+            hit = found[(z, x, y)]
+            if not hit:
+                lines.append(f"{z} {x} {y}")
+                continue
+            blob = data[hit[0]]
+            digest = hashlib.sha256(blob).digest()
+            if digest not in where:
+                where[digest] = size
+                pack.write(blob)
+                size += len(blob)
+            lines.append(f"{z} {x} {y} {where[digest]} {len(blob)} {digest[:8].hex()}")
+    os.replace(pack_path + ".part", pack_path)
+    with open(os.path.join(out, f"{region_id}.map.idx"), "w", encoding="utf-8", newline="\n") as idx:
+        idx.write("\n".join(lines) + "\n")
+    return len(tiles), len(where)
 
 
 def main():
@@ -366,11 +312,10 @@ def main():
     result = {"source": url, "version": version, "regions": {}}
     for f in features:
         rid = f["properties"]["id"]
-        path = os.path.join(args.out, f"{rid}.map.db")
-        n = write_db(path, rid, f["geometry"], covers[rid], found, data, stamp)
-        size = os.path.getsize(path)
-        result["regions"][rid] = {"file": os.path.basename(path), "bytes": size, "sha256": sha256(path), "tiles": n}
-        log(f"{rid} {f['properties']['name']}: 타일 {n:,}개, {size / 1e6:.1f}MB")
+        n, unique = write_pack(args.out, rid, f["geometry"], covers[rid], found, data, stamp)
+        result["regions"][rid] = {"tiles": n, "blobs": unique}
+        size = os.path.getsize(os.path.join(args.out, f"{rid}.map.pack"))
+        log(f"{rid} {f['properties']['name']}: 타일 {n:,}개(서로 다른 것 {unique:,}개), 팩 {size / 1e6:.1f}MB")
     with open(os.path.join(args.out, "tiles.json"), "w", encoding="utf-8") as out:
         json.dump(result, out, ensure_ascii=False, indent=1)
 

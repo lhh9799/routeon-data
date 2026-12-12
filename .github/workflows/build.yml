@@ -34,7 +34,7 @@ jobs:
       - name: 장소 DB
         run: python3 scripts/osm_places.py --regions regions.geojson --pbf work/south-korea.osm.pbf --work work --out out
 
-      - name: 지도 DB (OpenFreeMap 전 세계 PMTiles에서 시·도만)
+      - name: 지도 타일 목록·팩 (OpenFreeMap 전 세계 PMTiles에서 시·도만)
         run: python3 scripts/tiles.py --regions regions.geojson --out out
 
       - name: 목록
@@ -47,7 +47,7 @@ jobs:
           cat out/notes.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Release에 올리기
-        run: gh release create "$TAG" out/manifest.json out/*.places.db out/*.map.db --title "지역 데이터 $TAG" --notes-file out/notes.md --latest
+        run: gh release create "$TAG" out/manifest.json out/*.places.db out/*.map.idx out/*.map.pack --title "지역 데이터 $TAG" --notes-file out/notes.md --latest
 
       # 워치가 받는 도중에 새 Release가 나와도 이어 받을 수 있게 바로 앞 것 하나는 남긴다.
       - name: 예전 Release 지우기

@@ -1,7 +1,7 @@
 import gzip
+import hashlib
 import json
 import os
-import sqlite3
 import sys
 import tempfile
 import unittest
@@ -66,21 +66,25 @@ class CoverTest(unittest.TestCase):
         self.assertIn((12, int(tiles.tx(126.5, 12)), int(tiles.ty(36.5, 12))), got)
 
 
-class DatabaseTest(unittest.TestCase):
-    def test_writes_maplibre_offline_database(self):
-        cover = {(0, 0, 0), (1, 1, 0)}
-        mvt = gzip.compress(b"\x1a\x00")
-        found = {(0, 0, 0): (100, len(mvt)), (1, 1, 0): None}
+class PackTest(unittest.TestCase):
+    def test_writes_pack_and_tile_list(self):
+        # 타일 번호 순서: (0,0,0)=0, (1,0,0)=1, (1,0,1)=2, (1,1,0)=4
+        cover = {(1, 1, 0), (1, 0, 1), (1, 0, 0), (0, 0, 0)}
+        a, b = gzip.compress(b"\x1a\x00"), gzip.compress(b"\x1a\x02\x08\x01")
+        # PMTiles는 같은 타일을 한 위치로 가리킨다: (0,0,0)과 (1,0,0)이 같은 타일 a.
+        found = {(0, 0, 0): (100, len(a)), (1, 0, 0): (100, len(a)), (1, 0, 1): (200, len(b)), (1, 1, 0): None}
         with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, "KR-50.map.db")
-            self.assertEqual(2, tiles.write_db(path, "KR-50", SQUARE, cover, found, {100: mvt}, 1763815496))
-            con = sqlite3.connect(path)
-            self.assertEqual(6, con.execute("PRAGMA user_version").fetchone()[0])
-            rows = con.execute("SELECT url_template, pixel_ratio, z, x, y, expires, modified, data, compressed FROM tiles ORDER BY z").fetchall()
-            self.assertEqual((tiles.TILE_URL, 1, 0, 0, 0, None, 1763815496, mvt, 1), rows[0])
-            self.assertEqual((None, 0), (rows[1][7], rows[1][8]))  # 원본에 없는 타일은 내용 없음
-            definition, description = con.execute("SELECT definition, description FROM regions").fetchone()
-            self.assertEqual(b"area:KR-50", description)
+            self.assertEqual((4, 2), tiles.write_pack(d, "KR-50", SQUARE, cover, found, {100: a, 200: b}, 1763815496))
+            with open(os.path.join(d, "KR-50.map.pack"), "rb") as f:
+                self.assertEqual(a + b, f.read())  # 같은 타일은 한 번만
+            with open(os.path.join(d, "KR-50.map.idx"), encoding="utf-8") as f:
+                lines = f.read().splitlines()
+            head = json.loads(lines[0])
+            self.assertEqual({"modified": 1763815496, "url": tiles.TILE_URL, "description": "area:KR-50"},
+                             {k: head[k] for k in ("modified", "url", "description")})
+            ha, hb = hashlib.sha256(a).hexdigest()[:16], hashlib.sha256(b).hexdigest()[:16]
+            self.assertEqual([f"0 0 0 0 {len(a)} {ha}", f"1 0 0 0 {len(a)} {ha}", f"1 0 1 {len(a)} {len(b)} {hb}", "1 1 0"], lines[1:])
+            definition = head["definition"]
             parsed = json.loads(definition)
             self.assertEqual(tiles.STYLE_URL, parsed["style_url"])
             self.assertEqual(SQUARE, parsed["geometry"])
@@ -88,8 +92,6 @@ class DatabaseTest(unittest.TestCase):
             self.assertIn('"min_zoom":0.0', definition)
             self.assertIn('"max_zoom":14.0', definition)
             self.assertIn('"pixel_ratio":2.0', definition)
-            self.assertEqual(2, con.execute("SELECT count(*) FROM region_tiles WHERE region_id = 1").fetchone()[0])
-            con.close()
 
 
 if __name__ == "__main__":

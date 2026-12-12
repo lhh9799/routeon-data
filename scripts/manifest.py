@@ -8,8 +8,9 @@ import hashlib
 import json
 import os
 
-# 워치 앱(RegionPackages.FORMAT)이 읽을 수 있는 형식. 파일 모양(장소 표, 지도 DB 스키마·타일 주소)을 바꾸면 올린다.
-FORMAT = 1
+# 워치 앱(RegionPackages.FORMAT)이 읽을 수 있는 형식. 파일 모양(장소 표, 지도 타일 목록·팩, 타일 주소)을 바꾸면 올린다.
+# 2: 지도를 MapLibre DB(KR-xx.map.db) 대신 타일 목록(KR-xx.map.idx)과 팩(KR-xx.map.pack)으로 준다.
+FORMAT = 2
 
 
 def sha256(path):
@@ -39,7 +40,8 @@ def main():
     for rid in sorted(tiles["regions"]):
         regions[rid] = {
             "places": entry(args.out, f"{rid}.places.db", places[rid]),
-            "map": entry(args.out, tiles["regions"][rid]["file"], tiles["regions"][rid]["tiles"]),
+            "map": entry(args.out, f"{rid}.map.idx", tiles["regions"][rid]["tiles"]),
+            "pack": entry(args.out, f"{rid}.map.pack", tiles["regions"][rid]["blobs"]),
         }
     manifest = {"format": FORMAT, "tag": args.tag, "osm": args.osm.strip(), "tiles": tiles["version"], "regions": regions}
     with open(os.path.join(args.out, "manifest.json"), "w", encoding="utf-8") as f:
@@ -50,12 +52,12 @@ def main():
         f"- 지도: OpenFreeMap 전 세계 벡터 타일 {manifest['tiles']}에서 시·도 경계에 드는 확대 0~14 타일",
         "- © OpenStreetMap 기여자, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · 지도 타일 © OpenMapTiles, OpenFreeMap",
         "",
-        "| 지역 | 장소 | 장소 DB | 지도 타일 | 지도 DB |",
+        "| 지역 | 장소 | 장소 DB | 지도 타일 | 지도 팩 |",
         "|---|---:|---:|---:|---:|",
     ]
     for rid, r in regions.items():
         lines.append(f"| {rid} {names.get(rid, '')} | {r['places']['count']:,} | {r['places']['bytes'] / 1e6:.1f}MB "
-                     f"| {r['map']['count']:,} | {r['map']['bytes'] / 1e6:.1f}MB |")
+                     f"| {r['map']['count']:,} | {r['pack']['bytes'] / 1e6:.1f}MB |")
     with open(os.path.join(args.out, "notes.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
