@@ -2,8 +2,9 @@ name: 지역 데이터 만들기
 
 on:
   schedule:
-    - cron: "0 18 1 * *" # 매달 2일 03:00(한국 시각)
-  workflow_dispatch:
+    - cron: "17 3 1 * *" # 매달 1일 03:17(한국 시간). 정각은 GitHub가 붐벼 늦어질 수 있다.
+      timezone: "Asia/Seoul"
+  workflow_dispatch: # Actions 탭의 Run workflow 버튼이나 gh workflow run build.yml로 언제든 실행
 
 permissions:
   contents: write
@@ -19,16 +20,13 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: 시험
         run: python3 -m unittest discover -s tests -v
 
       - name: osmium-tool 설치
         run: sudo apt-get update && sudo apt-get install -y osmium-tool
-
-      - name: 지도 DB (OpenFreeMap 전 세계 PMTiles에서 시·도만)
-        run: python3 scripts/tiles.py --regions regions.geojson --out out
 
       - name: OSM 한국 추출본 받기 (Geofabrik)
         run: |
@@ -40,6 +38,9 @@ jobs:
 
       - name: 장소 DB
         run: python3 scripts/osm_places.py --regions regions.geojson --pbf work/south-korea.osm.pbf --work work --out out
+
+      - name: 지도 DB (OpenFreeMap 전 세계 PMTiles에서 시·도만)
+        run: python3 scripts/tiles.py --regions regions.geojson --out out
 
       - name: 목록
         run: |

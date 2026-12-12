@@ -17,7 +17,9 @@ Release마다 시·도 17곳의 파일이 있습니다. 가장 최근 목록은 
 
 ## 만드는 방법
 
-GitHub Actions(`.github/workflows/build.yml`)가 매달 2일에, 또는 손으로 실행하면 만듭니다.
+GitHub Actions(`.github/workflows/build.yml`)가 매달 1일 03:17(한국 시간)에 만듭니다. 그 밖에도 Actions 탭의
+**지역 데이터 만들기** → **Run workflow**를 누르거나 `gh workflow run build.yml`을 실행하면 언제든 만듭니다.
+공개 저장소는 60일 동안 활동이 없으면 GitHub가 예약 실행을 끕니다. 그러면 같은 화면에서 **Enable workflow**를 누릅니다.
 
 1. **지도**: OpenFreeMap이 매주 올리는 전 세계 PMTiles(`https://btrfs.openfreemap.com/files.txt`의 가장 최근 `planet`)에서
    목차만 읽고, 시·도 경계 다각형에 닿는 타일만 HTTP 범위 요청으로 받습니다(`scripts/tiles.py`). 남한 전체가 약 6만 5천 타일,

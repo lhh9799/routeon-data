@@ -55,9 +55,10 @@ def main():
     for rid, rel in ids:
         if rel not in polygons:
             raise SystemExit(f"{rid} 경계(relation {rel})를 다각형으로 만들지 못했어요")
-        with open(os.path.join(work, f"boundary-{rid}.geojson"), "w", encoding="utf-8") as f:
+        shape = os.path.join(work, f"boundary-{rid}.geojson")
+        with open(shape, "w", encoding="utf-8") as f:
             json.dump({"type": "Feature", "properties": {}, "geometry": polygons[rel]["geometry"]}, f)
-        extracts.append({"output": f"{rid}.osm.pbf", "polygon": {"file_name": f"boundary-{rid}.geojson"}})
+        extracts.append({"output": f"{rid}.osm.pbf", "polygon": {"file_name": shape, "file_type": "geojson"}})
 
     # 2) 시·도로 자르기
     config = os.path.join(work, "extracts.json")
