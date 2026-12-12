@@ -2,8 +2,9 @@
 
 1) 시·도 경계 relation 17개를 뽑아(osmium getid) 다각형으로 내보내고(osmium export), 시·도마다 그 relation의 다각형만
    GeoJSON 파일 하나로 둔다. 경계 파일에 하위 행정구역 relation이 섞이면 osmium extract가 고리를 모두 합쳐 잘못 자르기 때문이다.
-2) 한 번에 시·도 17곳으로 자른다(osmium extract, smart: 경계에 걸친 길·다각형도 통째로 넣는다). Overpass의 area 질의처럼
-   경계에 걸친 객체는 양쪽 시·도에 모두 든다.
+2) 시·도를 하나씩 자른다(osmium extract, smart: 경계에 걸친 길·다각형도 통째로 넣는다). Overpass의 area 질의처럼
+   경계에 걸친 객체는 양쪽 시·도에 모두 든다. smart는 자르는 지역마다 노드 번호 표(노드 번호 최댓값/8바이트, 약 1.6GB)를
+   잡으므로 17곳을 한 번에 자르면 GitHub 실행기(메모리 16GB)가 버티지 못한다.
 3) 이름이나 번지가 있는 객체만 남겨(osmium tags-filter) GeoJSONSeq로 뽑고(osmium export) places.py로 DB를 만든다.
 
 사용: python3 scripts/osm_places.py --regions regions.geojson --pbf work/south-korea.osm.pbf --work work --out out
@@ -51,27 +52,20 @@ def main():
                 feature = json.loads(line)
                 if feature["properties"].get("@type") == "relation":
                     polygons[feature["properties"]["@id"]] = feature
-    extracts = []
     for rid, rel in ids:
         if rel not in polygons:
             raise SystemExit(f"{rid} 경계(relation {rel})를 다각형으로 만들지 못했어요")
-        shape = os.path.join(work, f"boundary-{rid}.geojson")
-        with open(shape, "w", encoding="utf-8") as f:
+        with open(os.path.join(work, f"boundary-{rid}.geojson"), "w", encoding="utf-8") as f:
             json.dump({"type": "Feature", "properties": {}, "geometry": polygons[rel]["geometry"]}, f)
-        extracts.append({"output": f"{rid}.osm.pbf", "polygon": {"file_name": shape, "file_type": "geojson"}})
 
-    # 2) 시·도로 자르기
-    config = os.path.join(work, "extracts.json")
-    with open(config, "w", encoding="utf-8") as f:
-        json.dump({"directory": work, "extracts": extracts}, f)
-    run("osmium", "extract", "--overwrite", "--strategy", "smart", "--config", config, args.pbf)
-
-    # 3) 장소
+    # 2) 시·도로 자르기, 3) 장소
     counts = {}
     for rid, _ in ids:
+        shape = os.path.join(work, f"boundary-{rid}.geojson")
         part = os.path.join(work, f"{rid}.osm.pbf")
         poi = os.path.join(work, f"{rid}-poi.osm.pbf")
         seq = os.path.join(work, f"{rid}.geojsonseq")
+        run("osmium", "extract", "--overwrite", "--strategy", "smart", "--polygon", shape, "-o", part, args.pbf)
         run("osmium", "tags-filter", "--overwrite", "-o", poi, part, "nwr/name", "nwr/addr:housenumber")
         run(*EXPORT, "--geometry-types", "point,linestring,polygon", "-o", seq, poi)
         with open(seq, encoding="utf-8") as src:

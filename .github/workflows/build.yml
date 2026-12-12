@@ -31,8 +31,8 @@ jobs:
       - name: OSM 한국 추출본 받기 (Geofabrik)
         run: |
           mkdir -p work
-          curl -fsSL --retry 3 -o work/south-korea.osm.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf
-          curl -fsSL --retry 3 -o work/south-korea.osm.pbf.md5 https://download.geofabrik.de/asia/south-korea-latest.osm.pbf.md5
+          curl -fsSL --retry 3 --retry-delay 30 --retry-all-errors -o work/south-korea.osm.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf
+          curl -fsSL --retry 3 --retry-delay 30 --retry-all-errors -o work/south-korea.osm.pbf.md5 https://download.geofabrik.de/asia/south-korea-latest.osm.pbf.md5
           echo "$(cut -d' ' -f1 work/south-korea.osm.pbf.md5)  work/south-korea.osm.pbf" | md5sum -c -
           osmium fileinfo -g header.option.osmosis_replication_timestamp work/south-korea.osm.pbf | tee work/osm-time.txt
 
@@ -59,3 +59,18 @@ jobs:
         run: |
           gh release list --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[2:] | .[].tagName' |
             while read -r t; do gh release delete "$t" --cleanup-tag --yes; done
+
+  # 실행기에 따라 Geofabrik에 연결되지 않을 때가 있다(2026-12-12 첫 실행: "Failed to connect to download.geofabrik.de port 443",
+  # 다시 돌린 다른 실행기에서는 받음). 예약 실행이 실패하면 새 실행기에서 한 번만 다시 돌린다. 다시 돌린 실행은
+  # workflow_dispatch라 또 실패해도 여기서 끝난다.
+  retry:
+    needs: build
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: 한 번 더 실행
+        run: gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
