@@ -1,0 +1,60 @@
+name: 지역 데이터 만들기
+
+on:
+  schedule:
+    - cron: "0 18 1 * *" # 매달 2일 03:00(한국 시각)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 시험
+        run: python3 -m unittest discover -s tests -v
+
+      - name: osmium-tool 설치
+        run: sudo apt-get update && sudo apt-get install -y osmium-tool
+
+      - name: 지도 DB (OpenFreeMap 전 세계 PMTiles에서 시·도만)
+        run: python3 scripts/tiles.py --regions regions.geojson --out out
+
+      - name: OSM 한국 추출본 받기 (Geofabrik)
+        run: |
+          mkdir -p work
+          curl -fsSL --retry 3 -o work/south-korea.osm.pbf https://download.geofabrik.de/asia/south-korea-latest.osm.pbf
+          curl -fsSL --retry 3 -o work/south-korea.osm.pbf.md5 https://download.geofabrik.de/asia/south-korea-latest.osm.pbf.md5
+          echo "$(cut -d' ' -f1 work/south-korea.osm.pbf.md5)  work/south-korea.osm.pbf" | md5sum -c -
+          osmium fileinfo -g header.option.osmosis_replication_timestamp work/south-korea.osm.pbf | tee work/osm-time.txt
+
+      - name: 장소 DB
+        run: python3 scripts/osm_places.py --regions regions.geojson --pbf work/south-korea.osm.pbf --work work --out out
+
+      - name: 목록
+        run: |
+          tag=$(date -u +%Y-%m-%d)
+          n=1
+          while gh release view "$tag" >/dev/null 2>&1; do n=$((n + 1)); tag="$(date -u +%Y-%m-%d)-$n"; done
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          python3 scripts/manifest.py --out out --tag "$tag" --osm "$(cat work/osm-time.txt)"
+          cat out/notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Release에 올리기
+        run: gh release create "$TAG" out/manifest.json out/*.places.db out/*.map.db --title "지역 데이터 $TAG" --notes-file out/notes.md --latest
+
+      # 워치가 받는 도중에 새 Release가 나와도 이어 받을 수 있게 바로 앞 것 하나는 남긴다.
+      - name: 예전 Release 지우기
+        run: |
+          gh release list --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[2:] | .[].tagName' |
+            while read -r t; do gh release delete "$t" --cleanup-tag --yes; done
