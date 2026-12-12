@@ -17,7 +17,7 @@ Release마다 시·도 17곳의 파일이 있습니다. 가장 최근 목록은 
 
 ## 만드는 방법
 
-GitHub Actions(`.github/workflows/build.yml`)가 매달 1일 03:17(한국 시간)에 만듭니다. 그 밖에도 Actions 탭의
+GitHub Actions(`.github/workflows/build.yml`)가 매달 1일 0시 0분(한국 시간)에 만듭니다. 그 밖에도 Actions 탭의
 **지역 데이터 만들기** → **Run workflow**를 누르거나 `gh workflow run build.yml`을 실행하면 언제든 만듭니다.
 예약 실행이 실패하면 새 실행기에서 한 번만 다시 돌립니다.
 공개 저장소는 60일 동안 활동이 없으면 GitHub가 예약 실행을 끕니다. 그러면 같은 화면에서 **Enable workflow**를 누릅니다.

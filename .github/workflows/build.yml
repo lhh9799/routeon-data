@@ -2,7 +2,7 @@ name: 지역 데이터 만들기
 
 on:
   schedule:
-    - cron: "17 3 1 * *" # 매달 1일 03:17(한국 시간). 정각은 GitHub가 붐벼 늦어질 수 있다.
+    - cron: "0 0 1 * *" # 매달 1일 0시 0분(한국 시간)
       timezone: "Asia/Seoul"
   workflow_dispatch: # Actions 탭의 Run workflow 버튼이나 gh workflow run build.yml로 언제든 실행
 
