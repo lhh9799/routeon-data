@@ -21,11 +21,12 @@ Release마다 시·도 17곳의 파일이 있습니다. 가장 최근 목록은 
 
 ## 만드는 방법
 
-GitHub Actions(`.github/workflows/build.yml`)가 매달 1일 0시 0분(한국 시간)에 만듭니다. 그 밖에도 Actions 탭의
+GitHub Actions(`.github/workflows/build.yml`)가 매주 화요일 0시 0분(한국 시간)에 만듭니다. OpenFreeMap이 새 지도 파일을
+보통 한국 시간 월요일 오전에 올리기 때문입니다. 그 밖에도 Actions 탭의
 **지역 데이터 만들기** → **Run workflow**를 누르거나 `gh workflow run build.yml`을 실행하면 언제든 만듭니다.
 예약 실행이 실패하면 새 실행기에서 한 번만 다시 돌립니다.
 Release를 올린 뒤에는 그 목록을 저장소의 `manifest.json`으로 커밋합니다. 공개 저장소는 60일 동안 활동이 없으면
-GitHub가 예약 실행을 끄는데, 이 커밋이 매달 활동이 되어 예약 실행이 이어집니다. 두 달 연속 실패해 꺼지면 같은 화면에서
+GitHub가 예약 실행을 끄는데, 이 커밋이 매주 활동이 되어 예약 실행이 이어집니다. 8주 연속 실패해 꺼지면 같은 화면에서
 **Enable workflow**를 누릅니다.
 
 1. **지도**: OpenFreeMap이 매주 올리는 전 세계 PMTiles(`https://btrfs.openfreemap.com/files.txt`의 가장 최근 `planet`)에서
