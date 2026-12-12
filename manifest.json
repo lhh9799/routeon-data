@@ -1,0 +1,348 @@
+{
+ "format": 2,
+ "tag": "2026-12-12-2",
+ "osm": "2026-12-11T21:21:20Z",
+ "tiles": "20261122_124456_pt",
+ "regions": {
+  "KR-11": {
+   "places": {
+    "file": "KR-11.places.db",
+    "bytes": 22732800,
+    "sha256": "5724aaf21115711ff56029fe6a881c9936630417accaa3633f9c8fe84e24f3d0",
+    "count": 190985
+   },
+   "map": {
+    "file": "KR-11.map.idx",
+    "bytes": 21431,
+    "sha256": "3413936fd3a6ba63f53d01d8d73b720e31f7ef989daf0d9011f187c28a50fb90",
+    "count": 435
+   },
+   "pack": {
+    "file": "KR-11.map.pack",
+    "bytes": 33750222,
+    "sha256": "49540687761f9136545307f5b91ed103fcf5c709d7dc6276bd82609188903ad5",
+    "count": 435
+   }
+  },
+  "KR-26": {
+   "places": {
+    "file": "KR-26.places.db",
+    "bytes": 2621440,
+    "sha256": "a02d89250c807336fc797fbc01efa5cf6999f20139222df7b2d91c6dcfe31f7a",
+    "count": 25886
+   },
+   "map": {
+    "file": "KR-26.map.idx",
+    "bytes": 46186,
+    "sha256": "ad628c13799e5881a6d7e9c4931c7e236e4e6591304d17a3d26021b75813d37a",
+    "count": 1032
+   },
+   "pack": {
+    "file": "KR-26.map.pack",
+    "bytes": 11739662,
+    "sha256": "dbb7b5559bd788a67025cd37c010433be9f4147c25835228c511c6109b94403d",
+    "count": 767
+   }
+  },
+  "KR-27": {
+   "places": {
+    "file": "KR-27.places.db",
+    "bytes": 1851392,
+    "sha256": "dd76d927ef817cc961d961b396e611494f821612660caf683546382b7bb75cc7",
+    "count": 17570
+   },
+   "map": {
+    "file": "KR-27.map.idx",
+    "bytes": 45120,
+    "sha256": "3a779f2fdc0f4b90361a8a4c1e6cebfab2372574c305a9b42f9df18f3e0e9fce",
+    "count": 956
+   },
+   "pack": {
+    "file": "KR-27.map.pack",
+    "bytes": 13553157,
+    "sha256": "77643c1cab52dd6ea227005ff06fe81997b17ce39da94387d698ba2393e75d84",
+    "count": 956
+   }
+  },
+  "KR-28": {
+   "places": {
+    "file": "KR-28.places.db",
+    "bytes": 2404352,
+    "sha256": "1852802366a680cdce9a3a3d66aa2c86dc4fefa3e7056b8e2481b7ceb153005c",
+    "count": 24060
+   },
+   "map": {
+    "file": "KR-28.map.idx",
+    "bytes": 195202,
+    "sha256": "78bf78ebf12591aa8c727e872db04e3eeb6f9114f4a74773a1ed1088feb2c9f9",
+    "count": 4505
+   },
+   "pack": {
+    "file": "KR-28.map.pack",
+    "bytes": 19076019,
+    "sha256": "098fa93d882202b7b0bfb514144dbfb2451282bde7ce21800a91f0a7c33fb09d",
+    "count": 2683
+   }
+  },
+  "KR-29": {
+   "places": {
+    "file": "KR-29.places.db",
+    "bytes": 2781184,
+    "sha256": "197f3160033e725bab6050a1474dde7ce685ebdcfc4c57e60ddf13ab8cbcd8d4",
+    "count": 25549
+   },
+   "map": {
+    "file": "KR-29.map.idx",
+    "bytes": 15832,
+    "sha256": "5254e82ee6a224afe66c812856f153572652a340f5c1417b2c8f3d489b744890",
+    "count": 330
+   },
+   "pack": {
+    "file": "KR-29.map.pack",
+    "bytes": 9807228,
+    "sha256": "1d24b861374aea7a5a89aff3bf5b37f1eb9629df14f1016f592b29a38dbfb7b7",
+    "count": 330
+   }
+  },
+  "KR-30": {
+   "places": {
+    "file": "KR-30.places.db",
+    "bytes": 1687552,
+    "sha256": "ac621f6636bc827596b9318c866979558ed8318283f24633e42ef600aa697e85",
+    "count": 16014
+   },
+   "map": {
+    "file": "KR-30.map.idx",
+    "bytes": 17711,
+    "sha256": "dc9b8b5f59445a64630864d07a5593bf9bda4341869ca53c96e1e97bfca5548b",
+    "count": 368
+   },
+   "pack": {
+    "file": "KR-30.map.pack",
+    "bytes": 9174966,
+    "sha256": "9cc26490682d67ae6ff154218073bf95a3ef4b9bc75467e5f3d4573e73442549",
+    "count": 368
+   }
+  },
+  "KR-31": {
+   "places": {
+    "file": "KR-31.places.db",
+    "bytes": 1363968,
+    "sha256": "f2d94d8bc9745850035f7728f20713e335377940289d8d7e2fb0bd03ced337f2",
+    "count": 13652
+   },
+   "map": {
+    "file": "KR-31.map.idx",
+    "bytes": 47953,
+    "sha256": "7994b175a5dd0d609687eacd23256645a497514e62823f027e2c795b2ff0af05",
+    "count": 1078
+   },
+   "pack": {
+    "file": "KR-31.map.pack",
+    "bytes": 9142641,
+    "sha256": "4bab8f42067cf94b45a552dc4f3d086738280b6ba1e6cc2814280ebf481e2d03",
+    "count": 763
+   }
+  },
+  "KR-41": {
+   "places": {
+    "file": "KR-41.places.db",
+    "bytes": 27426816,
+    "sha256": "04f014dcce0c5f97bb95bb9fac2005fe2fe058340dcb3dbcf1e734639d23e0e2",
+    "count": 263208
+   },
+   "map": {
+    "file": "KR-41.map.idx",
+    "bytes": 228540,
+    "sha256": "9d0cd701828ae45f1ed5d355d70a677a7b6591ebb83d4551db594ef3cdb8468f",
+    "count": 4938
+   },
+   "pack": {
+    "file": "KR-41.map.pack",
+    "bytes": 82531403,
+    "sha256": "2a59232a3d5422d3c50c4462fe43155366903f16a23931a04aff88e86966331e",
+    "count": 4921
+   }
+  },
+  "KR-42": {
+   "places": {
+    "file": "KR-42.places.db",
+    "bytes": 3284992,
+    "sha256": "9ab1c3331decbf7e1c185d81d2c9dd22d2cc8c322ac893c75a4ec81a63bd4271",
+    "count": 32979
+   },
+   "map": {
+    "file": "KR-42.map.idx",
+    "bytes": 390711,
+    "sha256": "0379eb79db3a6a79b2bc4501687017b62046b395d2167ca8a4219c36a037aad7",
+    "count": 8678
+   },
+   "pack": {
+    "file": "KR-42.map.pack",
+    "bytes": 38425974,
+    "sha256": "31864c45b93a966ad4afb0c80a9b2d1d07bb93e4315d5fb25ad229fd4b61f035",
+    "count": 7742
+   }
+  },
+  "KR-43": {
+   "places": {
+    "file": "KR-43.places.db",
+    "bytes": 1716224,
+    "sha256": "aae94bd9cd1fcd83205fd58184a2fb4de6f093a933c1c470e61a6c92a1daf5b3",
+    "count": 18092
+   },
+   "map": {
+    "file": "KR-43.map.idx",
+    "bytes": 161255,
+    "sha256": "68b0cab9366d964479568f21050aabdb9193b11163dadc365621a25c05ca5eec",
+    "count": 3460
+   },
+   "pack": {
+    "file": "KR-43.map.pack",
+    "bytes": 32042405,
+    "sha256": "ebca96ad6607b265f4db44ac392b472b0f7d3427d213debac7f06751a7866ec9",
+    "count": 3460
+   }
+  },
+  "KR-44": {
+   "places": {
+    "file": "KR-44.places.db",
+    "bytes": 3756032,
+    "sha256": "002da36befcde942ae2bc158317e3e22567ae1faea35a9ae20a778c80bf6a522",
+    "count": 37079
+   },
+   "map": {
+    "file": "KR-44.map.idx",
+    "bytes": 289504,
+    "sha256": "141d2e1050d5460c12d92dcaf39931708ad1fb1e16b58e94df68aaf6cd0a5842",
+    "count": 6474
+   },
+   "pack": {
+    "file": "KR-44.map.pack",
+    "bytes": 41548419,
+    "sha256": "02a769b184f0dbbcf493a8321c53ce645b4d765f18fbaa1359e339ce3e7e6a2a",
+    "count": 4670
+   }
+  },
+  "KR-45": {
+   "places": {
+    "file": "KR-45.places.db",
+    "bytes": 4079616,
+    "sha256": "cc7e8f64ad0d1406594e4d00d4843bbf9da6d2c6ac4ea74c2feafdc4b6de03a6",
+    "count": 43101
+   },
+   "map": {
+    "file": "KR-45.map.idx",
+    "bytes": 252440,
+    "sha256": "847d7c8fc64ee37fa112c5e7eef54a6f4fa37bfaf928b341609916dd951b7d73",
+    "count": 5595
+   },
+   "pack": {
+    "file": "KR-45.map.pack",
+    "bytes": 38846046,
+    "sha256": "46862da8f365579eebb9fa19da4063a70f65112d3a3954edd9ffdbeb704b333e",
+    "count": 4380
+   }
+  },
+  "KR-46": {
+   "places": {
+    "file": "KR-46.places.db",
+    "bytes": 3936256,
+    "sha256": "36151a03223190e14e39ba1488a934370162988a6955cd368dbf63b26f2ef744",
+    "count": 40930
+   },
+   "map": {
+    "file": "KR-46.map.idx",
+    "bytes": 686206,
+    "sha256": "c0db1f579e85fdf4f9be23e7b40148a627c55fed4f3cae4604f52e03fc627296",
+    "count": 15726
+   },
+   "pack": {
+    "file": "KR-46.map.pack",
+    "bytes": 52099492,
+    "sha256": "3f47450b152faa18142a37a233c397dd8217c9de56ff33b3c8bf05a2ac015991",
+    "count": 9524
+   }
+  },
+  "KR-47": {
+   "places": {
+    "file": "KR-47.places.db",
+    "bytes": 3141632,
+    "sha256": "e6b020c2479f9dcfa9a946aa765fae75a55e84908d1e53568802d033fcef3a8a",
+    "count": 31744
+   },
+   "map": {
+    "file": "KR-47.map.idx",
+    "bytes": 509910,
+    "sha256": "0264b64370b6d558a4349b0158f2922fb2fec0c24838fb261b768d82d9a71d13",
+    "count": 11363
+   },
+   "pack": {
+    "file": "KR-47.map.pack",
+    "bytes": 56432038,
+    "sha256": "82b7f0b4b949cdcb3bf753b3fa0b105c827b018d837dee4a102f96491571d3e8",
+    "count": 8888
+   }
+  },
+  "KR-48": {
+   "places": {
+    "file": "KR-48.places.db",
+    "bytes": 7421952,
+    "sha256": "b4cf10e0d57a47f4c768b21189b7863d6f857817f4628763db09a21d27aaa372",
+    "count": 74707
+   },
+   "map": {
+    "file": "KR-48.map.idx",
+    "bytes": 291731,
+    "sha256": "2d80e5b5842c15f53fc114346e3bce1170a9b2785c3fc7130abb0acd10cef642",
+    "count": 6512
+   },
+   "pack": {
+    "file": "KR-48.map.pack",
+    "bytes": 43871266,
+    "sha256": "6a42dc6b2facb0a4eb21c0b33a65fefd3cde1508f46fe6be6f52c9060f4981ec",
+    "count": 5427
+   }
+  },
+  "KR-49": {
+   "places": {
+    "file": "KR-49.places.db",
+    "bytes": 2199552,
+    "sha256": "ac6d342def390fcdbabc705a74961395920e3831a74d2648a73dadffb25750fa",
+    "count": 19884
+   },
+   "map": {
+    "file": "KR-49.map.idx",
+    "bytes": 180155,
+    "sha256": "b44758805ea026c357b24290d7fa3186a4ead8a01f4b1690821a7ff6218c6f79",
+    "count": 4214
+   },
+   "pack": {
+    "file": "KR-49.map.pack",
+    "bytes": 10087890,
+    "sha256": "0d43775375c09d46da6a8b31dac3ba1cd6cfe0cf0ae49f56157ae82c2c3be862",
+    "count": 1930
+   }
+  },
+  "KR-50": {
+   "places": {
+    "file": "KR-50.places.db",
+    "bytes": 1015808,
+    "sha256": "160b8b8f3fbfe1eb9a03847fb1784c54fdf3c729f2da7e098694458f9a868112",
+    "count": 10071
+   },
+   "map": {
+    "file": "KR-50.map.idx",
+    "bytes": 16838,
+    "sha256": "9ff6c0264f0c6a44696b7980d3b2c765acbe0c2d66b008ffe5f02661166adb56",
+    "count": 349
+   },
+   "pack": {
+    "file": "KR-50.map.pack",
+    "bytes": 9251741,
+    "sha256": "e0430ba8032ce7101088c9f27f43fcc9212e8113497275c8e1a49906e2739788",
+    "count": 349
+   }
+  }
+ }
+}
