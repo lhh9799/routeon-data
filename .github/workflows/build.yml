@@ -55,6 +55,17 @@ jobs:
           gh release list --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[2:] | .[].tagName' |
             while read -r t; do gh release delete "$t" --cleanup-tag --yes; done
 
+      # 올린 Release의 목록을 저장소에도 남긴다. 무엇을 언제 올렸는지 기록이 되고, 이 커밋이 저장소 활동이 되어
+      # 공개 저장소의 60일 규칙(활동이 없으면 예약 실행을 끔)에 걸리지 않는다.
+      - name: 목록 커밋
+        run: |
+          cp out/manifest.json manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "chore: 지역 데이터 $TAG 목록을 남긴다"
+          git push
+
   # 예약 실행이 실패하면(받는 곳의 일시 장애 등) 새 실행기에서 한 번만 다시 돌린다. 다시 돌린 실행은
   # workflow_dispatch라 또 실패해도 여기서 끝난다.
   retry:
