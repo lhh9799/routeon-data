@@ -19,16 +19,18 @@ Release마다 시·도 17곳의 파일이 있습니다. 가장 최근 목록은 
 
 GitHub Actions(`.github/workflows/build.yml`)가 매달 1일 03:17(한국 시간)에 만듭니다. 그 밖에도 Actions 탭의
 **지역 데이터 만들기** → **Run workflow**를 누르거나 `gh workflow run build.yml`을 실행하면 언제든 만듭니다.
-예약 실행이 실패하면(실행기에 따라 Geofabrik에 연결되지 않을 때가 있습니다) 새 실행기에서 한 번만 다시 돌립니다.
+예약 실행이 실패하면 새 실행기에서 한 번만 다시 돌립니다.
 공개 저장소는 60일 동안 활동이 없으면 GitHub가 예약 실행을 끕니다. 그러면 같은 화면에서 **Enable workflow**를 누릅니다.
 
 1. **지도**: OpenFreeMap이 매주 올리는 전 세계 PMTiles(`https://btrfs.openfreemap.com/files.txt`의 가장 최근 `planet`)에서
    목차만 읽고, 시·도 경계 다각형에 닿는 타일만 HTTP 범위 요청으로 받습니다(`scripts/tiles.py`). 남한 전체가 약 6만 5천 타일,
    370MB입니다. 경계가 지나는 타일 둘레로 한 칸씩 더 넣어, 워치의 MapLibre가 같은 다각형으로 셈하는 타일이 모두 들어 있게 합니다.
    타일 주소는 워치가 쓰는 고정 주소(`https://tiles.openfreemap.org/planet/routeon/{z}/{x}/{y}.pbf`)로 저장합니다.
-2. **장소**: Geofabrik의 한국 추출본을 시·도 경계 relation으로 자르고(osmium extract), 이름이나 번지가 있는 객체를 골라
+2. **장소**: OpenStreetMap 한국 추출본(`scripts/fetch_osm.sh`)을 시·도 경계 relation으로 자르고(osmium extract), 이름이나 번지가 있는 객체를 골라
    (`scripts/osm_places.py`, `scripts/places.py`) SQLite에 넣습니다. 고르는 조건·이름·종류 이름은 RouteOn이 예전에
    Overpass API로 받을 때와 같습니다. 길·다각형의 좌표는 감싸는 사각형의 가운데입니다.
+   OSM 본가는 전 세계 파일(약 96GB)만 주므로 나라별로 잘라 올리는 Geofabrik에서 받고, 실행기가 Geofabrik에 연결되지 않으면
+   (일부 GitHub 실행기의 IP 대역이 막혀 있습니다) geo2day에서 받습니다. 둘 다 매일 갱신되는 OSM 한국 추출본입니다.
 3. `scripts/manifest.py`가 목록을 만들고 Release에 올립니다. 최근 Release 2개만 남깁니다.
 
 직접 만들려면 Python 3.10 이상과 osmium-tool이 있어야 합니다.
@@ -43,5 +45,5 @@ python3 scripts/tiles.py --regions regions.geojson --out out --only KR-50
 - 장소·지도·경계 데이터: © OpenStreetMap 기여자. 이 저장소의 데이터베이스는 [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)을 따릅니다.
   [OSM 저작권 안내](https://www.openstreetmap.org/copyright)
 - 지도 타일: [OpenFreeMap](https://openfreemap.org/), © [OpenMapTiles](https://openmaptiles.org/)
-- 장소 원본: [Geofabrik](https://download.geofabrik.de/asia/south-korea.html)
+- 장소 원본: [Geofabrik](https://download.geofabrik.de/asia/south-korea.html), 받지 못할 때는 [geo2day](https://geo2day.com/asia/south_korea.html)
 - 시·도 경계(`regions.geojson`): OSM 시·도 경계 relation을 Nominatim으로 받아 0.005°만큼 단순화한 것

@@ -1,6 +1,6 @@
 """out/의 시·도 파일로 manifest.json(워치가 처음 받는 목록)을 만든다.
 
-사용: python3 scripts/manifest.py --out out --tag 2026-12-12 --osm 2026-12-11T20:21:02Z
+사용: python3 scripts/manifest.py --out out --tag 2026-12-12 --osm 2026-12-11T20:21:02Z --osm-source Geofabrik
 Release 설명(notes.md)도 함께 만든다.
 """
 import argparse
@@ -29,7 +29,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--tag", required=True)
-    ap.add_argument("--osm", required=True, help="OSM 추출본 시각(osmosis_replication_timestamp)")
+    ap.add_argument("--osm", required=True, help="OSM 추출본 기준 시각")
+    ap.add_argument("--osm-source", default="Geofabrik", help="OSM 추출본을 받은 곳")
     ap.add_argument("--regions", default="regions.geojson")
     args = ap.parse_args()
     tiles = json.load(open(os.path.join(args.out, "tiles.json"), encoding="utf-8"))
@@ -45,7 +46,7 @@ def main():
         json.dump(manifest, f, ensure_ascii=False, indent=1)
     names = {f["properties"]["id"]: f["properties"]["name"] for f in json.load(open(args.regions, encoding="utf-8"))["features"]}
     lines = [
-        f"- 장소: OpenStreetMap 한국 추출본(Geofabrik), {manifest['osm']} 기준",
+        f"- 장소: OpenStreetMap 한국 추출본({args.osm_source.strip()}), {manifest['osm']} 기준",
         f"- 지도: OpenFreeMap 전 세계 벡터 타일 {manifest['tiles']}에서 시·도 경계에 드는 확대 0~14 타일",
         "- © OpenStreetMap 기여자, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) · 지도 타일 © OpenMapTiles, OpenFreeMap",
         "",
