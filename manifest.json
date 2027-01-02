@@ -1,15 +1,15 @@
 {
  "format": 2,
- "tag": "2026-12-29",
- "osm": "2026-12-27T23:55:16Z",
+ "tag": "2027-01-02",
+ "osm": "2027-01-01T21:22:00Z",
  "tiles": "20261227_080001_pt",
  "regions": {
   "KR-11": {
    "places": {
     "file": "KR-11.places.db",
-    "bytes": 22765568,
-    "sha256": "f7a046335fa398bdc5a86a4b0f5822037459de01fa6674887e963738ef32a9eb",
-    "count": 191291
+    "bytes": 22786048,
+    "sha256": "8868035d6cb96ee5a767c3a41ad1d28b668272bf4ef5ab9963854ca6a46da450",
+    "count": 191433
    },
    "map": {
     "file": "KR-11.map.idx",
@@ -28,8 +28,8 @@
    "places": {
     "file": "KR-26.places.db",
     "bytes": 2633728,
-    "sha256": "b8527d8f79348377073166362c6cfa20efeaca4c820d7d36f661848c8bf30cda",
-    "count": 25959
+    "sha256": "ddca11d5b34baf1e0a8f7637e54e81182df147829a9db71c3dd3aaa17bf1fb3b",
+    "count": 25965
    },
    "map": {
     "file": "KR-26.map.idx",
@@ -48,8 +48,8 @@
    "places": {
     "file": "KR-27.places.db",
     "bytes": 1863680,
-    "sha256": "f8114e6ae45a7e302cf68b656cf7dc9975b2de70b03c81bd56f8807141f2464e",
-    "count": 17668
+    "sha256": "5d26844b0f50a8e6b42fd2fb85ca6ff0e8bbc9176d7ea33b9f2392517a5999e0",
+    "count": 17671
    },
    "map": {
     "file": "KR-27.map.idx",
@@ -67,9 +67,9 @@
   "KR-28": {
    "places": {
     "file": "KR-28.places.db",
-    "bytes": 2416640,
-    "sha256": "49b7887cfb1ba9f4485e142d1f67bbe19a853d847a315ca8c2419251570ce811",
-    "count": 24153
+    "bytes": 2420736,
+    "sha256": "faf5a00394f21ed96eca70bb4e91266abbd101043368c47f8aca2e20733843fe",
+    "count": 24168
    },
    "map": {
     "file": "KR-28.map.idx",
@@ -84,32 +84,12 @@
     "count": 2685
    }
   },
-  "KR-29": {
-   "places": {
-    "file": "KR-29.places.db",
-    "bytes": 2863104,
-    "sha256": "e43e7d3cffa47344c166798b39891f1227518e3efcedde6f3cc63536b028aadd",
-    "count": 26248
-   },
-   "map": {
-    "file": "KR-29.map.idx",
-    "bytes": 15832,
-    "sha256": "120205ed30579681d83c87bf6ebacadb342a1ee09f0b48254c0a982bc349a8be",
-    "count": 330
-   },
-   "pack": {
-    "file": "KR-29.map.pack",
-    "bytes": 9819245,
-    "sha256": "12d1cbc1842aec8d6ffbe1e3e3f36bbada056f1f491ed754a1e97c7f6adf1767",
-    "count": 330
-   }
-  },
   "KR-30": {
    "places": {
     "file": "KR-30.places.db",
     "bytes": 1691648,
-    "sha256": "6fd803457701d6448102829e11d5bca217c7720d0ac53527001036b46e6ea893",
-    "count": 16062
+    "sha256": "52170d8eda1ea0e375c468ab3fee8541c0dd9cec770346d7ecd7b85998b198b2",
+    "count": 16065
    },
    "map": {
     "file": "KR-30.map.idx",
@@ -128,8 +108,8 @@
    "places": {
     "file": "KR-31.places.db",
     "bytes": 1380352,
-    "sha256": "0a49afde53f329409fb6df5ab89b84b94b3260ac65c297af1d788467dfb1df69",
-    "count": 13803
+    "sha256": "939f26fed34b16bf8de625dbb05e0a4e3cb737f0b546410220b6ea3bab7f0d33",
+    "count": 13804
    },
    "map": {
     "file": "KR-31.map.idx",
@@ -147,9 +127,9 @@
   "KR-41": {
    "places": {
     "file": "KR-41.places.db",
-    "bytes": 27557888,
-    "sha256": "bc649ed1a2267fcde42a9c8d3cf8a012dd017728bf12172791f6bf803947ea0b",
-    "count": 264465
+    "bytes": 27586560,
+    "sha256": "fbaf2a3036c1c9fc23bdb22ebe66e89fa2a2a9a7dada5de3f9034f70e3b61d59",
+    "count": 264788
    },
    "map": {
     "file": "KR-41.map.idx",
@@ -167,9 +147,9 @@
   "KR-42": {
    "places": {
     "file": "KR-42.places.db",
-    "bytes": 3305472,
-    "sha256": "ea5a8ce73854550fd575a4a178eb05f0c4310223b69e8d46bb88ed56595a13ca",
-    "count": 33151
+    "bytes": 3309568,
+    "sha256": "cb371773708dd8b5c98c2dcb3a65e8b3e3ebdc58f2812ac3af7b5c7e22c0b54d",
+    "count": 33179
    },
    "map": {
     "file": "KR-42.map.idx",
@@ -187,9 +167,9 @@
   "KR-43": {
    "places": {
     "file": "KR-43.places.db",
-    "bytes": 1732608,
-    "sha256": "4872a2c69398b40796fd3e31d3b06f30e45171bf309b83836af61962705f1b35",
-    "count": 18236
+    "bytes": 1744896,
+    "sha256": "9d16c66af522ead3603a055f3bbc42362a068724b6a90a340f0a7720f57dbae4",
+    "count": 18300
    },
    "map": {
     "file": "KR-43.map.idx",
@@ -208,8 +188,8 @@
    "places": {
     "file": "KR-44.places.db",
     "bytes": 3850240,
-    "sha256": "b17556b237747bd3f41f9a87912aed46e6b5d87ded5a2395f1e46c0b11715e0b",
-    "count": 37958
+    "sha256": "7edb8bb4de48de4dae7790d7e28c1c25fdd1a2bc6753490be361a4632a48a692",
+    "count": 37984
    },
    "map": {
     "file": "KR-44.map.idx",
@@ -227,9 +207,9 @@
   "KR-45": {
    "places": {
     "file": "KR-45.places.db",
-    "bytes": 4112384,
-    "sha256": "bed4d6ea5f1343b24a0d01d14f408a9afcd9b6130ca4397790ae74c694596997",
-    "count": 43342
+    "bytes": 4108288,
+    "sha256": "faa7fbef1cb23c417baf3b21199404b6212319283463e99d4c71c208e72893b2",
+    "count": 43347
    },
    "map": {
     "file": "KR-45.map.idx",
@@ -247,29 +227,29 @@
   "KR-46": {
    "places": {
     "file": "KR-46.places.db",
-    "bytes": 3952640,
-    "sha256": "d7bde4a407a4e3fd08d05fc30b4638e5c2fac7eaa2dcfbba17b000309bd806f6",
-    "count": 41062
+    "bytes": 6819840,
+    "sha256": "fd86f86234db8e64269598502da34886d2074ae3a53f7b6632d870ef1b88335d",
+    "count": 67336
    },
    "map": {
     "file": "KR-46.map.idx",
-    "bytes": 686212,
-    "sha256": "dec91291bf680281390da67b5657e2262a6be1b180805f6ed7cf33f3179468f7",
-    "count": 15726
+    "bytes": 687642,
+    "sha256": "c87b20685f56f3e9f2b1e4ea5012de6812122670997760979cf76a55559d2afa",
+    "count": 15777
    },
    "pack": {
     "file": "KR-46.map.pack",
-    "bytes": 52283318,
-    "sha256": "ccb7cff06ff71f807a6c2ed2fa52f43980e5407ba0798ba5d25960c034d0c0a4",
-    "count": 9524
+    "bytes": 54841998,
+    "sha256": "f9134b0b5a5a44e48c1a131b5e52116dcf4a86622388ea5e45c1679b0572531a",
+    "count": 9575
    }
   },
   "KR-47": {
    "places": {
     "file": "KR-47.places.db",
-    "bytes": 3170304,
-    "sha256": "de6f4528ecdd84acf70063e855b0ffedda46d317aa60e736b945b363ae57b8c3",
-    "count": 32007
+    "bytes": 3174400,
+    "sha256": "2d8733b332aa643e9e33437115678ec43fd88d1002e7b59ce173bb94a45a0fa2",
+    "count": 32036
    },
    "map": {
     "file": "KR-47.map.idx",
@@ -287,9 +267,9 @@
   "KR-48": {
    "places": {
     "file": "KR-48.places.db",
-    "bytes": 7462912,
-    "sha256": "754875faa943750569d21e6d41bd8f0e2e07d7ceae816ab2bdaa63e2a206d19d",
-    "count": 75030
+    "bytes": 7467008,
+    "sha256": "5be122ea864bcc994da7c0773a07f546c1bc9bacf1a005bcc959ce85e54f3fdd",
+    "count": 75035
    },
    "map": {
     "file": "KR-48.map.idx",
@@ -308,8 +288,8 @@
    "places": {
     "file": "KR-49.places.db",
     "bytes": 2203648,
-    "sha256": "c3ca3df1ff655b1041231f8564325f66508478df9e2c341df432878a3a184e56",
-    "count": 19906
+    "sha256": "b85c87147ef04020f131e26cb6dbd40b523731ce43b47d9d7fa912a630a99549",
+    "count": 19908
    },
    "map": {
     "file": "KR-49.map.idx",
@@ -328,8 +308,8 @@
    "places": {
     "file": "KR-50.places.db",
     "bytes": 1056768,
-    "sha256": "09fa73b2d8095ef6a50b3a5693900870628c5e979fd6e3058a5733999c0baaf2",
-    "count": 10469
+    "sha256": "28a0bbdb354e8fd4b3fd40151c18383d62f1de43a00cfa16840bb51d4152e861",
+    "count": 10483
    },
    "map": {
     "file": "KR-50.map.idx",
