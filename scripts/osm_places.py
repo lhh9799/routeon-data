@@ -1,10 +1,10 @@
 """한국 OSM 추출본(Geofabrik)을 시·도 경계로 나눠 시·도별 장소 DB를 만든다. osmium-tool이 있어야 한다.
 
-1) 시·도 경계 relation 17개를 뽑아(osmium getid) 다각형으로 내보내고(osmium export), 시·도마다 그 relation의 다각형만
+1) 시·도 경계 relation 16개를 뽑아(osmium getid) 다각형으로 내보내고(osmium export), 시·도마다 그 relation의 다각형만
    GeoJSON 파일 하나로 둔다. 경계 파일에 하위 행정구역 relation이 섞이면 osmium extract가 고리를 모두 합쳐 잘못 자르기 때문이다.
 2) 시·도를 하나씩 자른다(osmium extract, smart: 경계에 걸친 길·다각형도 통째로 넣는다). Overpass의 area 질의처럼
    경계에 걸친 객체는 양쪽 시·도에 모두 든다. smart는 자르는 지역마다 노드 번호 표(노드 번호 최댓값/8바이트, 약 1.6GB)를
-   잡으므로 17곳을 한 번에 자르면 GitHub 실행기(메모리 16GB)가 버티지 못한다.
+   잡으므로 16곳을 한 번에 자르면 GitHub 실행기(메모리 16GB)가 버티지 못한다.
 3) 이름이나 번지가 있는 객체만 남겨(osmium tags-filter) GeoJSONSeq로 뽑고(osmium export) places.py로 DB를 만든다.
 
 사용: python3 scripts/osm_places.py --regions regions.geojson --pbf work/south-korea.osm.pbf --work work --out out
